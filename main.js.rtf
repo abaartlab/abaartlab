@@ -1,0 +1,366 @@
+{\rtf1\ansi\ansicpg949\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;}
+{\colortbl;\red255\green255\blue255;\red24\green30\blue42;\red246\green249\blue251;}
+{\*\expandedcolortbl;;\cssrgb\c12157\c16078\c21569;\cssrgb\c97255\c98039\c98824;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs28 \cf2 \cb3 \expnd0\expndtw0\kerning0
+  1	// ===========================\
+     2	// Smooth Scrolling\
+     3	// ===========================\
+     4	document.querySelectorAll('a[href^="#"]').forEach(anchor => \{\
+     5	    anchor.addEventListener('click', function (e) \{\
+     6	        e.preventDefault();\
+     7	        const target = document.querySelector(this.getAttribute('href'));\
+     8	        if (target) \{\
+     9	            const navHeight = document.querySelector('.navbar').offsetHeight;\
+    10	            const targetPosition = target.offsetTop - navHeight;\
+    11	            \
+    12	            window.scrollTo(\{\
+    13	                top: targetPosition,\
+    14	                behavior: 'smooth'\
+    15	            \});\
+    16	            \
+    17	            // Close mobile menu if open\
+    18	            const navMenu = document.getElementById('nav-menu');\
+    19	            if (navMenu.classList.contains('active')) \{\
+    20	                navMenu.classList.remove('active');\
+    21	            \}\
+    22	        \}\
+    23	    \});\
+    24	\});\
+    25	\
+    26	// ===========================\
+    27	// Mobile Navigation Toggle\
+    28	// ===========================\
+    29	const navToggle = document.getElementById('nav-toggle');\
+    30	const navMenu = document.getElementById('nav-menu');\
+    31	\
+    32	navToggle.addEventListener('click', () => \{\
+    33	    navMenu.classList.toggle('active');\
+    34	    const icon = navToggle.querySelector('i');\
+    35	    \
+    36	    if (navMenu.classList.contains('active')) \{\
+    37	        icon.classList.remove('fa-bars');\
+    38	        icon.classList.add('fa-times');\
+    39	    \} else \{\
+    40	        icon.classList.remove('fa-times');\
+    41	        icon.classList.add('fa-bars');\
+    42	    \}\
+    43	\});\
+    44	\
+    45	// ===========================\
+    46	// Navbar Scroll Effect\
+    47	// ===========================\
+    48	const navbar = document.getElementById('navbar');\
+    49	let lastScroll = 0;\
+    50	\
+    51	window.addEventListener('scroll', () => \{\
+    52	    const currentScroll = window.pageYOffset;\
+    53	    \
+    54	    // Add scrolled class for styling\
+    55	    if (currentScroll > 50) \{\
+    56	        navbar.classList.add('scrolled');\
+    57	    \} else \{\
+    58	        navbar.classList.remove('scrolled');\
+    59	    \}\
+    60	    \
+    61	    lastScroll = currentScroll;\
+    62	\});\
+    63	\
+    64	// ===========================\
+    65	// Active Navigation Link\
+    66	// ===========================\
+    67	const sections = document.querySelectorAll('section[id]');\
+    68	const navLinks = document.querySelectorAll('.nav-link');\
+    69	\
+    70	window.addEventListener('scroll', () => \{\
+    71	    let current = '';\
+    72	    \
+    73	    sections.forEach(section => \{\
+    74	        const sectionTop = section.offsetTop;\
+    75	        const sectionHeight = section.clientHeight;\
+    76	        const navHeight = navbar.offsetHeight;\
+    77	        \
+    78	        if (pageYOffset >= (sectionTop - navHeight - 100)) \{\
+    79	            current = section.getAttribute('id');\
+    80	        \}\
+    81	    \});\
+    82	    \
+    83	    navLinks.forEach(link => \{\
+    84	        link.classList.remove('active');\
+    85	        if (link.getAttribute('href') === `#$\{current\}`) \{\
+    86	            link.classList.add('active');\
+    87	        \}\
+    88	    \});\
+    89	\});\
+    90	\
+    91	// ===========================\
+    92	// Program Tabs\
+    93	// ===========================\
+    94	const tabButtons = document.querySelectorAll('.tab-btn');\
+    95	const tabContents = document.querySelectorAll('.tab-content');\
+    96	\
+    97	tabButtons.forEach(button => \{\
+    98	    button.addEventListener('click', () => \{\
+    99	        // Remove active class from all buttons and contents\
+   100	        tabButtons.forEach(btn => btn.classList.remove('active'));\
+   101	        tabContents.forEach(content => content.classList.remove('active'));\
+   102	        \
+   103	        // Add active class to clicked button\
+   104	        button.classList.add('active');\
+   105	        \
+   106	        // Show corresponding content\
+   107	        const tabId = button.getAttribute('data-tab');\
+   108	        document.getElementById(tabId).classList.add('active');\
+   109	    \});\
+   110	\});\
+   111	\
+   112	// ===========================\
+   113	// Counter Animation\
+   114	// ===========================\
+   115	const counters = document.querySelectorAll('.stat-number');\
+   116	let counterAnimated = false;\
+   117	\
+   118	const animateCounters = () => \{\
+   119	    if (counterAnimated) return;\
+   120	    \
+   121	    counters.forEach(counter => \{\
+   122	        const target = parseInt(counter.getAttribute('data-count'));\
+   123	        const increment = target / 100;\
+   124	        let count = 0;\
+   125	        \
+   126	        const updateCounter = () => \{\
+   127	            if (count < target) \{\
+   128	                count += increment;\
+   129	                counter.textContent = Math.ceil(count).toLocaleString();\
+   130	                setTimeout(updateCounter, 20);\
+   131	            \} else \{\
+   132	                counter.textContent = target.toLocaleString();\
+   133	            \}\
+   134	        \};\
+   135	        \
+   136	        updateCounter();\
+   137	    \});\
+   138	    \
+   139	    counterAnimated = true;\
+   140	\};\
+   141	\
+   142	// Trigger counter animation when portfolio section is in view\
+   143	const portfolioSection = document.getElementById('portfolio');\
+   144	const observerOptions = \{\
+   145	    threshold: 0.3\
+   146	\};\
+   147	\
+   148	const portfolioObserver = new IntersectionObserver((entries) => \{\
+   149	    entries.forEach(entry => \{\
+   150	        if (entry.isIntersecting) \{\
+   151	            animateCounters();\
+   152	        \}\
+   153	    \});\
+   154	\}, observerOptions);\
+   155	\
+   156	if (portfolioSection) \{\
+   157	    portfolioObserver.observe(portfolioSection);\
+   158	\}\
+   159	\
+   160	// ===========================\
+   161	// Scroll to Top Button\
+   162	// ===========================\
+   163	const scrollTopBtn = document.getElementById('scroll-top');\
+   164	\
+   165	window.addEventListener('scroll', () => \{\
+   166	    if (window.pageYOffset > 300) \{\
+   167	        scrollTopBtn.classList.add('visible');\
+   168	    \} else \{\
+   169	        scrollTopBtn.classList.remove('visible');\
+   170	    \}\
+   171	\});\
+   172	\
+   173	scrollTopBtn.addEventListener('click', () => \{\
+   174	    window.scrollTo(\{\
+   175	        top: 0,\
+   176	        behavior: 'smooth'\
+   177	    \});\
+   178	\});\
+   179	\
+   180	// ===========================\
+   181	// Fade-in Animation on Scroll\
+   182	// ===========================\
+   183	const fadeElements = document.querySelectorAll('.about-card, .program-card, .feature-card, .lecture-card, .value-item');\
+   184	\
+   185	const fadeObserver = new IntersectionObserver((entries) => \{\
+   186	    entries.forEach((entry, index) => \{\
+   187	        if (entry.isIntersecting) \{\
+   188	            setTimeout(() => \{\
+   189	                entry.target.style.opacity = '1';\
+   190	                entry.target.style.transform = 'translateY(0)';\
+   191	            \}, index * 100);\
+   192	        \}\
+   193	    \});\
+   194	\}, \{\
+   195	    threshold: 0.1\
+   196	\});\
+   197	\
+   198	fadeElements.forEach(element => \{\
+   199	    element.style.opacity = '0';\
+   200	    element.style.transform = 'translateY(30px)';\
+   201	    element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';\
+   202	    fadeObserver.observe(element);\
+   203	\});\
+   204	\
+   205	// ===========================\
+   206	// Contact Form Handling\
+   207	// ===========================\
+   208	const contactForm = document.getElementById('contact-form');\
+   209	\
+   210	contactForm.addEventListener('submit', (e) => \{\
+   211	    e.preventDefault();\
+   212	    \
+   213	    // Get form data\
+   214	    const formData = \{\
+   215	        name: document.getElementById('name').value,\
+   216	        organization: document.getElementById('organization').value,\
+   217	        email: document.getElementById('email').value,\
+   218	        phone: document.getElementById('phone').value,\
+   219	        programType: document.getElementById('program-type').value,\
+   220	        message: document.getElementById('message').value\
+   221	    \};\
+   222	    \
+   223	    // Show success message\
+   224	    alert('\uc0\u47928 \u51032 \u44032  \u49457 \u44277 \u51201 \u51004 \u47196  \u51217 \u49688 \u46104 \u50632 \u49845 \u45768 \u45796 !\\n\\n\u48736 \u47480  \u49884 \u51068  \u45236 \u50640  \u50672 \u46973 \u46300 \u47532 \u44192 \u49845 \u45768 \u45796 .\\n\u44048 \u49324 \u54633 \u45768 \u45796 .');\
+   225	    \
+   226	    // Reset form\
+   227	    contactForm.reset();\
+   228	    \
+   229	    // In a real application, you would send this data to a server\
+   230	    console.log('Form Data:', formData);\
+   231	\});\
+   232	\
+   233	// ===========================\
+   234	// Parallax Effect for Hero Section\
+   235	// ===========================\
+   236	const hero = document.querySelector('.hero');\
+   237	\
+   238	window.addEventListener('scroll', () => \{\
+   239	    const scrolled = window.pageYOffset;\
+   240	    const parallaxSpeed = 0.5;\
+   241	    \
+   242	    if (hero && scrolled < window.innerHeight) \{\
+   243	        hero.style.transform = `translateY($\{scrolled * parallaxSpeed\}px)`;\
+   244	    \}\
+   245	\});\
+   246	\
+   247	// ===========================\
+   248	// Add Loading Animation\
+   249	// ===========================\
+   250	window.addEventListener('load', () => \{\
+   251	    document.body.classList.add('loaded');\
+   252	    \
+   253	    // Trigger any animations that should happen on page load\
+   254	    const heroContent = document.querySelector('.hero-content');\
+   255	    if (heroContent) \{\
+   256	        heroContent.style.opacity = '1';\
+   257	    \}\
+   258	\});\
+   259	\
+   260	// ===========================\
+   261	// Dynamic Year in Footer\
+   262	// ===========================\
+   263	const updateFooterYear = () => \{\
+   264	    const yearElements = document.querySelectorAll('.footer-bottom p');\
+   265	    const currentYear = new Date().getFullYear();\
+   266	    \
+   267	    yearElements.forEach(element => \{\
+   268	        if (element.textContent.includes('2025')) \{\
+   269	            element.textContent = element.textContent.replace('2025', currentYear);\
+   270	        \}\
+   271	    \});\
+   272	\};\
+   273	\
+   274	updateFooterYear();\
+   275	\
+   276	// ===========================\
+   277	// Image Lazy Loading (for better performance)\
+   278	// ===========================\
+   279	const images = document.querySelectorAll('img[data-src]');\
+   280	\
+   281	const imageObserver = new IntersectionObserver((entries, observer) => \{\
+   282	    entries.forEach(entry => \{\
+   283	        if (entry.isIntersecting) \{\
+   284	            const img = entry.target;\
+   285	            img.src = img.dataset.src;\
+   286	            img.removeAttribute('data-src');\
+   287	            observer.unobserve(img);\
+   288	        \}\
+   289	    \});\
+   290	\});\
+   291	\
+   292	images.forEach(img => imageObserver.observe(img));\
+   293	\
+   294	// ===========================\
+   295	// Prevent FOUC (Flash of Unstyled Content)\
+   296	// ===========================\
+   297	document.documentElement.style.opacity = '0';\
+   298	window.addEventListener('DOMContentLoaded', () => \{\
+   299	    setTimeout(() => \{\
+   300	        document.documentElement.style.transition = 'opacity 0.3s ease';\
+   301	        document.documentElement.style.opacity = '1';\
+   302	    \}, 100);\
+   303	\});\
+   304	\
+   305	// ===========================\
+   306	// Handle External Links\
+   307	// ===========================\
+   308	document.querySelectorAll('a[href^="http"]').forEach(link => \{\
+   309	    if (!link.href.includes(window.location.hostname)) \{\
+   310	        link.setAttribute('target', '_blank');\
+   311	        link.setAttribute('rel', 'noopener noreferrer');\
+   312	    \}\
+   313	\});\
+   314	\
+   315	// ===========================\
+   316	// Accessibility: Skip to Content\
+   317	// ===========================\
+   318	const skipLink = document.createElement('a');\
+   319	skipLink.href = '#home';\
+   320	skipLink.className = 'skip-link';\
+   321	skipLink.textContent = '\uc0\u48376 \u47928 \u51004 \u47196  \u44148 \u45320 \u46832 \u44592 ';\
+   322	skipLink.style.cssText = `\
+   323	    position: absolute;\
+   324	    top: -40px;\
+   325	    left: 0;\
+   326	    background: var(--secondary-color);\
+   327	    color: white;\
+   328	    padding: 8px 15px;\
+   329	    text-decoration: none;\
+   330	    z-index: 10000;\
+   331	`;\
+   332	\
+   333	skipLink.addEventListener('focus', () => \{\
+   334	    skipLink.style.top = '0';\
+   335	\});\
+   336	\
+   337	skipLink.addEventListener('blur', () => \{\
+   338	    skipLink.style.top = '-40px';\
+   339	\});\
+   340	\
+   341	document.body.insertBefore(skipLink, document.body.firstChild);\
+   342	\
+   343	// ===========================\
+   344	// Console Welcome Message\
+   345	// ===========================\
+   346	console.log(`\
+   347	%c ABA Art Lab \
+   348	%c Art meets Psychology \
+   349	\
+   350	\uc0\u51025 \u50857 \u54665 \u46041 \u48516 \u49437 \u49900 \u47532 \u54617  \u44592 \u48152 \u51032  \u54532 \u47532 \u48120 \u50628  \u50696 \u49696 \'b7\u50689 \u54868 \'b7\u49900 \u47532  \u44368 \u50977 \
+   351	\
+   352	Website: www.abaartlab.com\
+   353	Email: kyoungas2@naver.com\
+   354	`,\
+   355	'color: #8e44ad; font-size: 24px; font-weight: bold;',\
+   356	'color: #3498db; font-size: 14px; font-style: italic;'\
+   357	);}
